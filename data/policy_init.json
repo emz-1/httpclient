@@ -1,0 +1,40 @@
+{
+    "scenarios": [
+        {
+            "request_type": "policy_initiate",
+            "urlParams": {},
+            "extData": {
+                "PUID": "extCsvData[3]"
+            },
+            "requestPayload": {
+                "gpsi": "{{.PUID}}",
+                "notifUri": "http://slc12lai:8000/fromchf/",
+                "supi": "{{.PUID}}",
+                "supportedFeatures": "AA"
+            },
+            "responsePayload": {
+                "supi": "{{.PUID}}",
+                "statusInfos": {
+                    "PCA": {
+                        "policyCounterId": "PCA",
+                        "currentStatus": "PCA_100",
+                        "penPolCounterStatuses": [
+                            {
+                                "policyCounterStatus": "PCA_100"
+                            }
+                        ]
+                    },
+                    "PCB": {
+                        "policyCounterId": "PCB",
+                        "currentStatus": "PCB_100",
+                        "penPolCounterStatuses": [
+                            {
+                                "policyCounterStatus": "PCB_100"
+                            }
+                        ]
+                    }
+                }
+            }
+        }
+    ]
+}

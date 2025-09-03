@@ -1,0 +1,123 @@
+{
+    "scenarios": [
+        {
+            "request_type": "charging_initiate",
+            "urlParams": {},
+            "extData": {
+                "EventTime": "sysTime(0)",
+                "PUID": "extCsvData[1]"
+            },
+            "requestPayload": {
+                "invocationSequenceNumber": 1,
+                "invocationTimeStamp": "{{.EventTime}}",
+                "multipleUnitUsage": [
+                    {
+                        "ratingGroup": 1234,
+                        "requestedUnit": {
+                            "time": 120
+                        }
+                    }
+                ],
+                "pDUSessionChargingInformation": {
+                    "chargingId": 1000,
+                    "pduSessionInformation": {
+                        "pduSessionID": 1,
+                        "dnnId": "1"
+                    }
+                },
+                "subscriberIdentifier": "{{.PUID}}"
+            },
+            "responsePayload": {
+                "multipleUnitInformation": [
+                    {
+                        "resultCode": "SUCCESS",
+                        "ratingGroup": 1234,
+                        "grantedUnit": {
+                            "time": 120
+                        },
+                        "validityTime": 120
+                    }
+                ]
+            }
+        },
+        {
+            "request_type": "charging_update",
+            "urlParams": {},
+            "wait_seconds": 3,
+            "extData": {
+                "EventTime": "sysTime(0)",
+                "PUID": "extCsvData[1]"
+            },
+            "requestPayload": {
+                "invocationSequenceNumber": 2,
+                "invocationTimeStamp": "{{.EventTime}}",
+                "multipleUnitUsage": [
+                    {
+                        "ratingGroup": 1234,
+                        "requestedUnit": {
+                            "time": 180
+                        },
+                        "UsedUnitContainer": [
+                            {
+                                "localSequenceNumber": 0,
+                                "time": 120
+                            }
+                        ]
+                    }
+                ],
+                "pDUSessionChargingInformation": {
+                    "chargingId": 1000,
+                    "pduSessionInformation": {
+                        "pduSessionID": 1,
+                        "dnnId": "1"
+                    }
+                },
+                "subscriberIdentifier": "{{.PUID}}"
+            },
+            "responsePayload": {
+                "multipleUnitInformation": [
+                    {
+                        "resultCode": "SUCCESS",
+                        "ratingGroup": 1234,
+                        "grantedUnit": {
+                            "time": 180
+                        }
+                    }
+                ]
+            }
+        },
+        {
+            "request_type": "charging_terminate",
+            "urlParams": {},
+            "wait_seconds": 3,
+            "extData": {
+                "EventTime": "sysTime(0)",
+                "PUID": "extCsvData[1]"
+            },
+            "requestPayload": {
+                "invocationSequenceNumber": 3,
+                "invocationTimeStamp": "{{.EventTime}}",
+                "multipleUnitUsage": [
+                    {
+                        "ratingGroup": 1234,
+                        "UsedUnitContainer": [
+                            {
+                                "localSequenceNumber": 0,
+                                "time": 300
+                            }
+                        ]
+                    }
+                ],
+                "pDUSessionChargingInformation": {
+                    "chargingId": 1000,
+                    "pduSessionInformation": {
+                        "pduSessionID": 1,
+                        "dnnId": "1"
+                    }
+                },
+                "subscriberIdentifier": "{{.PUID}}"
+            },
+            "responsePayload": {}
+        }
+    ]
+}

@@ -1,0 +1,22 @@
+{
+    "scenarios": [
+        {
+            "request_type": "balance_query",
+            "urlParams": {
+                "userIdentity": "extCsvData[2]",
+                "Mode": "SUMMARY",
+                "RequestedTime": "sysTime(0)"
+            },
+            "extData": {},
+            "requestPayload": {},
+            "responsePayload": {
+                "status": "SUCCESS",
+                "summary": {
+                    "USD": {
+                        "first": 840
+                    }
+                }
+            }
+        }
+    ]
+}

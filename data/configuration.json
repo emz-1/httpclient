@@ -1,0 +1,15 @@
+{
+    "server": "slc12lai.us.oracle.com:8080",
+    "protocol": "h1",
+    "num_calls": 1,
+    "external_data": "/scratch/ri-user-1/go/goCode/data/ext_data.csv",
+    "charging_endpoint": "/nchf-convergedcharging/v2/chargingdata",
+    "policy_endpoint": "/nchf-spendinglimitcontrol/v1/subscriptions",
+    "balancequery_endpoint": "/getBalance",
+    "ucr": "/usageConsumptionReport",
+    "generic_endpoint": "",
+    "request_headers": {
+		"Content-Type": "application/json",
+		"accept": "application/json"
+	}
+}

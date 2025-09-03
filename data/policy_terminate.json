@@ -1,0 +1,13 @@
+{
+    "scenarios": [
+        {
+            "request_type": "policy_terminate",
+            "urlParams": {},
+            "extData": {
+                "PUID": "extCsvData[3]"
+            },
+            "requestPayload": {},
+            "responsePayload": {}
+        }
+    ]
+}

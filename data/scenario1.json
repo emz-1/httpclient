@@ -1,0 +1,60 @@
+{
+    "scenarios": [
+        {
+            "request_type": "charging_initiate",
+            "urlParams": {},
+            "extData": {
+                "EventTime": "sysTime(600)",
+                "PUID": "extCsvData[2]"
+            },
+            "requestPayload": {
+                "invocationSequenceNumber": 1,
+                "invocationTimeStamp": "{{.EventTime}}",
+                "multipleUnitUsage": [
+                    {
+                        "ratingGroup": 123,
+                        "requestedUnit": {
+                            "downlinkVolume": 10485760,
+                            "uplinkVolume": 10485760
+                        }
+                    },
+                    {
+                        "ratingGroup": 1234,
+                        "requestedUnit": {
+                            "time": 600
+                        }
+                    }
+                ],
+                "pDUSessionChargingInformation": {
+                    "chargingId": 1000,
+                    "pduSessionInformation": {
+                        "pduSessionID": 1,
+                        "dnnId": "1"
+                    }
+                },
+                "subscriberIdentifier": "{{.PUID}}"
+            },
+            "responsePayload": {
+                "multipleUnitInformation": [
+                    {
+                        "resultCode": "SUCCESS",
+                        "ratingGroup": 123,
+                        "grantedUnit": {
+                            "uplinkVolume": 10485760,
+                            "downlinkVolume": 10485760
+                        },
+                        "validityTime": 3600
+                    },
+                    {
+                        "resultCode": "SUCCESS",
+                        "ratingGroup": 1234,
+                        "grantedUnit": {
+                            "time": 600
+                        },
+                        "validityTime": 600
+                    }
+                ]
+            }
+        }
+    ]
+}
